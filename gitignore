@@ -43,3 +43,5 @@ flow-screenshots/
 
 # Leave these commented out (usually).
 /tmp
+
+**/.claude/settings.local.json

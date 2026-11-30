@@ -15,6 +15,10 @@ bind-key C-a send-prefix
 # toggle last window like screen
 bind-key C-a last-window
 
+# taggle last client
+bind w switch-client -l
+bind C-w switch-client -l
+
 # default command (used for new windows)
 # https://robots.thoughtbot.com/how-to-copy-and-paste-with-tmux-on-mac-os-x
 # https://robots.thoughtbot.com/tmux-copy-paste-on-os-x-a-better-future
@@ -102,7 +106,7 @@ bind-key "'" choose-window
 bind-key '"' choose-session
 
 # display visible indicator of each pane
-bind-key w display-panes
+bind-key P display-panes
 
 # Cycle to next pane
 bind-key -r Tab select-pane -t :.+
