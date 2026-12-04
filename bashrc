@@ -398,7 +398,8 @@ ssh-eval-keychain() {
         echo "Install with homebrew or from https://www.funtoo.org/Keychain"
         return 1
     fi
-    eval $(keychain --eval id_rsa)
+    # Whichever of the two keys this host has: keychain skips a missing one with a warning.
+    eval $(keychain --eval id_ed25519 id_rsa)
 }
 
 # ----------------------------------------------------------------------------
