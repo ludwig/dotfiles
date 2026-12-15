@@ -314,5 +314,12 @@ set -g @plugin 'kristijan/fzf-pane-switch.tmux'
 #set -g @sidebar_auto_create off
 #set -g @plugin 'hiroppy/tmux-agent-sidebar'
 
+# Hosts that run keychain: new windows use a fixed link to its agent (made by bashrc), never an ssh -A attach's
+# forwarded socket, which dies when the attach ends (helix-fleet, 15 Dec 2026).
+if-shell '[ -r "$HOME/.keychain/$(hostname -s)-sh" ]' {
+  set -g update-environment "DISPLAY KRB5CCNAME MSYSTEM SSH_ASKPASS SSH_AGENT_PID SSH_CONNECTION WAYLAND_DISPLAY WINDOWID XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE"
+  run-shell 'tmux set-environment -g SSH_AUTH_SOCK "$HOME/.ssh/agent.sock"'
+}
+
 # Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
 run '~/.tmux/plugins/tpm/tpm'

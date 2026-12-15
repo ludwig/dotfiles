@@ -402,6 +402,14 @@ ssh-eval-keychain() {
     eval $(keychain --eval id_ed25519 id_rsa)
 }
 
+# A fixed link to keychain's agent, for tmux windows and Claude sessions on hosts that run keychain: an ssh -A
+# attach's forwarded socket dies when the attach ends (helix-fleet, 15 Dec 2026).
+if [ -r "$HOME/.keychain/${HOSTNAME%%.*}-sh" ]; then
+    _kc_sock=$(. "$HOME/.keychain/${HOSTNAME%%.*}-sh" >/dev/null; echo "$SSH_AUTH_SOCK")
+    [ -S "$_kc_sock" ] && ln -sfn "$_kc_sock" "$HOME/.ssh/agent.sock"
+    unset _kc_sock
+fi
+
 # ----------------------------------------------------------------------------
 
 if [[ -r /usr/local/etc/profile.d/bash_completion.sh ]]; then
