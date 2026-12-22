@@ -23,6 +23,12 @@ fi
 # Use zoxide instead of z jumper
 eval "$(zoxide init bash)"
 
+# Pick a folder remembered with path-ctl (pc add) and go there.
+pcd() {
+  local dir
+  dir="$(path-ctl list --dirs --unique --exists --plain | fzf --tac)" && cd "$dir"
+}
+
 
 # Setup nvm
 export NVM_DIR="${HOME}/.nvm"
