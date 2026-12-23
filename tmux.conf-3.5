@@ -287,6 +287,10 @@ set -g default-terminal "xterm-256color"
 # Pass modified keys (Shift+Enter etc.) through to apps that request them
 set -s extended-keys on
 
+# Tell apps when the terminal window gains or loses focus (Claude Code, Neovim).
+# Attached clients pick this up after a detach and attach.
+set -s focus-events on
+
 # -----------------------------------------------------------------------------
 ## Reference file: /opt/homebrew/opt/tmux/share/tmux/example_tmux.conf
 ## TODO: Take lines from here and move them above.
