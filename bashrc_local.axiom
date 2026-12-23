@@ -66,8 +66,9 @@ fi
 # Load macOS aliases
 source ~/dotfiles/bash_aliases.macos
 
-# Hermes Agent — ensure ~/.local/bin is on PATH
-export PATH="$HOME/.local/bin:$PATH"
+# ~/.local/bin goes last: its node is a stand-in for shells without nvm, and in
+# front it hid the version that `nvm use` picked
+export PATH="${PATH}:${HOME}/.local/bin"
 
 # Load axiom profile
 [ -d ~/config ] && source ~/config/profiles.d/axiom.sh
